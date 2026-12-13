@@ -4,13 +4,112 @@ Ten plik jest jedynym miejscem, w którym zapisano formaty i konwencje. Szkielet
 
 ## 1. Język
 
-- Proza po polsku. Terminy angielskie, etykiety interfejsu i kod zostają po angielsku (nie tłumaczymy nazw przycisków, kluczy YAML, poleceń).
-- Każdy termin angielski wyjaśnij prostym polskim **przy pierwszym użyciu** w pliku (np. "CI = ciągła integracja, czyli automatyczny build i testy po każdej zmianie"). Potem używaj już samego terminu.
-- Żargon techniczny (YAML, JSON, REST API, fork, Docker, label, merge commit, runner i podobne) też objaśnij przy pierwszym użyciu, krótko w nawiasie, np. "YAML (format pliku konfiguracyjnego z wcięciami)". Dotyczy to także słów polskich, które w IT znaczą co innego niż w życiu.
+**Twarda zasada: wszystkie terminy techniczne, nazwy produktów i pojęcia egzaminacyjne zostają po angielsku**, dokładnie tak, jak występują w Microsoft Learn, na liście umiejętności egzaminu, w CLI i w portalu (np. registry, repository, artifact, tag, digest, layer, manifest, image, container, replica, revision, scale rule, ingress, sidecar, node, push, pull, retention policy, private endpoint, content trust, trigger, task, build, deploy). Piszesz je po angielsku w nagłówkach, tabelach, prozie i ćwiczeniach (jedyny wyjątek to zapożyczenie "kontener" w prozie, patrz "Odmiana").
+
+- **Pierwsze użycie w pliku:** angielski termin + krótka polska glosa w nawiasie, czyli co to jest zwykłymi słowami, np. "**registry** (rejestr - miejsce, gdzie trzymasz image)". **Potem tylko termin angielski.** Glosa to wyjaśnienie, nie zamiennik: nie wolno przetłumaczyć terminu na polski rzeczownik.
+- **Kolejność zawsze: termin angielski jako nazwa, polskie wyjaśnienie w nawiasie.** Nigdy odwrotnie ("Rejestr (registry)" jest błędem).
+- **Gęstość: najwyżej ok. 2 terminy angielskie w zdaniu.** Termin zostaje po angielsku, ale reszta zdania to naturalny polski. Nie układaj angielskich rzeczowników jeden za drugim; otocz termin krótkim polskim czasownikiem: "wysyłasz image do registry (push)". Powtórzenie terminu po polsku jako wyjaśnienie jest w porządku, zastąpienie go polskim słowem nie. Więcej terminów = podziel zdanie na dwa.
+- **Odmiana (praktycznie):**
+  - Zwykłe zapożyczenia IT, które Polacy i tak odmieniają, odmieniaj normalnie: tag (tagu, tagów, tagiem), build (buildu), commit (commitu), branch (brancha), workflow (workflowu), runner (runnera), manifest (manifestu). W prozie o kontenerach pisz **kontener** (kontenera, w kontenerze) - to zapożyczenie, nie kalka; w nagłówkach, tabelach i nazwach funkcji zostaje forma z Learn (container, Azure Container Apps).
+  - **image** w kontekście kontenerów zawsze "image", nigdy "obraz".
+  - Bez odmiany zostają terminy, które odmienione brzmią sztucznie: image, registry, repository, artifact, digest, layer, node, manifest list, replica, revision, ingress, sidecar. Przeformułuj zdanie: "w registry", "do repository", "dwa node". Nigdy "registry'ego", "repository'ów".
+  - Nie twórz polskich czasowników od terminów ("pushować", "zbuildować"); pisz "zrób push" albo polski czasownik z terminem obok: "wysyłasz image (push)", "uruchamiasz build".
+  - **Repo Git a repository produktu:** repozytorium kodu w zwykłym znaczeniu to "repo Git" albo "repozytorium Git" (odmiana dozwolona). Repository jako pojęcie produktu (np. repository w ACR) to "repository" po angielsku. Nazwy z interfejsu (np. Repository settings) zapisuj jak w interfejsie.
+- **Dozwolony polski:** zwykłe słowa (plik, serwer, przycisk, opis), wyjaśnienia i spójniki. Termin techniczny nigdy.
+- Żargon (YAML, JSON, REST API, fork, Docker, label, merge commit, runner i podobne) objaśnij przy pierwszym użyciu krótką glosą w nawiasie, np. "YAML (format pliku konfiguracyjnego z wcięciami)". Dotyczy to też polskich słów, które w IT znaczą co innego niż w życiu.
+- Skróty rozwiń raz, po angielsku i po polsku, np. "CI (continuous integration - automatyczny build i testy po każdej zmianie)".
 - Krótkie zdania. Zero niewyjaśnionego żargonu. Pisz do osoby, która widzi temat pierwszy raz.
-- Nazwy własne produktów i funkcji zapisuj tak, jak w interfejsie lub dokumentacji.
+- Nazwy własne produktów, funkcji, przycisków, kluczy YAML i poleceń zapisuj tak, jak w interfejsie lub dokumentacji.
 - Ton: rzeczowy, w drugiej osobie ("otwórz", "zobacz"). Bez emoji.
 - Kod, komendy i identyfikatory w znakach `` ` ``; bloki kodu z oznaczeniem języka.
+
+**Zakazane kalki / zachowaj po angielsku** (PRZYKŁADY, nie lista zamknięta ani reguły egzaminu; ta sama zasada dotyczy każdego produktu):
+
+| Źle (kalka) | Dobrze |
+|---|---|
+| Rejestr (registry), Repozytorium (repository), Artefakt (artifact), Warstwa (layer) | **registry**, **repository**, **artifact**, **layer** (glosa w nawiasie tylko przy pierwszym użyciu) |
+| wykresy Helm | Helm charts |
+| zaufanie do treści | content trust |
+| prywatne punkty końcowe | private endpoints |
+| wliczony magazyn | included storage |
+| wypychanie i pobieranie (zamiast terminu, np. w nagłówku) | push i pull; polski czasownik tylko obok terminu: "wysyłasz image (push)" |
+| węzły | nodes |
+| adresowane treścią | content-addressable |
+| polityki retencji, manifesty bez tagów | retention policies, untagged manifests |
+| zadania wieloetapowe, zadania wyzwalane automatycznie (w nagłówkach) | multi-step tasks, triggered tasks |
+
+**Gęstość: źle / dobrze** (PRZYKŁADY z próbnego tutoriala ACR, nie treść egzaminu):
+
+| Źle (zbyt gęsty code-switching) | Dobrze |
+|---|---|
+| Gdy zrobisz push nowego image z istniejącym tagiem, tag przeskakuje na nowy image. | Wysyłasz nową wersję pod starym tagiem (push). Tag przeskakuje wtedy na nowy image, a stary zostaje bez etykiety. |
+| (d) po drugim push tagu `stable` znajdź w `list-metadata` manifest bez tagów | (d) Wyślij image drugi raz z tagiem `stable`. Potem w wyniku `list-metadata` znajdź wpis, który nie ma już tagu (untagged manifest). |
+| Stable tags tylko dla base images (łatki płyną przez base image triggers). | Stable tag (tag, który przeskakuje) zostaw dla base image. Gdy baza dostanie łatkę, trigger sam zbuduje nową wersję. |
+
+## 1a. Głos nauczyciela
+
+Cel: przekazać wiedzę prosto, jak najlepszy nauczyciel, a nie tłumaczyć tekst Learn. Obowiązkowe w częściach teorii (i w pliku luk).
+
+1. **Najpierw konspekt pod ucznia, nie pod kolejność unitów.** Zanim napiszesz pierwszą sekcję, ułóż listę części i sekcji z punktu widzenia ucznia: co trzeba zrozumieć najpierw, co na czym się opiera, co jest krytyczne na egzaminie. Dopiero potem przypisz treść unitów do sekcji. Łączenie treści kilku unitów w jedną sekcję albo dzielenie jednego unitu na kilka sekcji jest pożądane, nie tylko dozwolone. Inwentarz (krok 7, kontrola tokenów w kroku 12) gwarantuje, że nic nie zginie, więc zmiana kolejności jest bezpieczna.
+2. **Sekcja pojęciowa** (co to jest, jak działa): (1) po co - prawdziwy problem lub powód w 1-2 zdaniach; (2) idea zwykłymi słowami; (3) termin egzaminacyjny po angielsku (z glosą przy pierwszym użyciu); (4) malutki konkretny przykład; (5) `Zapamiętaj`. "Po co" nigdy nie powtarza nagłówka innymi słowami; gdy nie umiesz nazwać prawdziwego problemu, to zwykle nie jest sekcja pojęciowa, tylko lista kontrolna (pkt 3).
+3. **Sekcja dobrych praktyk / lista kontrolna:** bez "Po co". Jedno zdanie wstępu, potem tabela "Rób / Nie rób / Dlaczego" albo numerowana lista z jednozdaniowym powodem przy każdym punkcie. Punkt, który powtarza wcześniejszą sekcję, zamień w odsyłacz (`patrz C1`).
+4. **Listy korzyści i funkcji z Learn nie przepisuj** jako punktów "angielska etykieta - polski ogon" ("Consistent builds - jedno środowisko..."). Wybierz 1-3 rzeczy, które pomagają zrozumieć albo są na egzaminie, i opisz je zwykłymi zdaniami albo w małej tabeli "problem -> rozwiązanie". Angielską etykietę zostaw tylko, gdy to termin egzaminu albo nazwa w interfejsie. Punkty marketingowe połącz albo pomiń (w inwentarzu `pominięte - lista marketingowa lub promocyjna`), ale fakt, którego można się nauczyć (flaga, limit, platforma), zostaje - w zdaniu, nie jako etykieta.
+5. **Analogia** z życia codziennego dla każdego nowego głównego pojęcia, jedna linia (np. registry = magazyn na image), ale tylko tam, gdzie naprawdę pomaga; nigdy dla ozdoby.
+6. **Krótkie zdania, strona czynna, "ty".** Każdy krok procesu opisz jako "najpierw ... potem ... dlatego".
+7. **Żadne zdanie nie istnieje tylko dlatego, że jest w Learn.** Zdania marketingowe i scenariuszowe Learn streść w jednej linii najwyżej.
+8. **Po każdym nietrywialnym pojęciu** jedna linia `Zapamiętaj: ...` albo sygnał "(egzamin je lubi)".
+9. **Nagłówki mogą mieszać języki**, byle nazwa angielska była pierwsza: "B2. Quick tasks (build na żądanie)".
+
+**Test nauczyciela** (używa go self-check 8: przejdź każdą sekcję teorii, a co najmniej 3 losowe akapity przeczytaj na głos). Przepisz akapit, gdy choć jedna odpowiedź jest zła:
+
+1. Czy ktoś bez doświadczenia zrozumie akapit bez otwierania Learn? (ma być: tak)
+2. Czy każde kluczowe pojęcie ma przykład z życia albo z projektu? (tak)
+3. Czy zdanie brzmi jak przetłumaczone z angielskiego (szyk słowo w słowo, kalki)? (nie)
+4. Czy są zdania-wata (nic nie wnoszą, powtarzają nagłówek)? (nie)
+5. Czy w każdym zdaniu jest najwyżej ok. 2 terminy angielskie (§1, "Gęstość")? (tak)
+
+**Przykład 1: sekcja pojęciowa, źle / dobrze** (PRZYKŁAD ilustrujący styl, nie treść egzaminu)
+
+Źle (styl tłumaczenia):
+
+> Rejestr (registry) to kolekcja repozytoriów (repository). Repozytorium to kolekcja powiązanych obrazów. Artefakt (artifact) jest adresowany treścią i składa się z warstw (layer), które są deduplikowane.
+
+Dobrze (styl nauczyciela):
+
+> Budujesz aplikację w kontenerze i musisz gdzieś trzymać jej image, żeby serwery mogły go pobrać. Do tego służy **registry** (rejestr - magazyn na image, jak biblioteka na książki).
+> Najpierw porządkujesz: w registry tworzysz **repository** (półka na jedną aplikację, np. `web-api`). Potem kładziesz na półkę kolejne wersje: każda wersja to **artifact** (np. image) z **tag** (etykieta, np. `v2`).
+> Dlatego repository trzyma wiele wersji jednej aplikacji, a registry wiele aplikacji.
+> Każdy artifact składa się z **layer** (warstwa - kawałek image). Registry zapisuje identyczny layer tylko raz, więc kolejna wersja zajmuje mało miejsca.
+> Zapamiętaj: registry > repository > artifact. Egzamin je lubi.
+
+**Przykład 2: lista korzyści z Learn (pkt 4)** (PRZYKŁAD na ACR Tasks, nie treść egzaminu)
+
+Źle: `- Consistent builds - jedno środowisko, bez "works on my machine".` i `- No local Docker required - nie instalujesz Docker na stacji roboczej.`
+
+Dobrze:
+
+> Zamiast budować image na laptopie, wysyłasz kod do Azure i build powstaje tam. Co to rozwiązuje:
+>
+> | Problem | Rozwiązanie w ACR Tasks |
+> |---|---|
+> | "u mnie działa, u ciebie nie" | każdy build idzie w tym samym środowisku |
+> | na komputerze nie ma Docker | nie musisz go instalować |
+>
+> Domyślnie powstaje image dla Linux/AMD64; inną platformę wybierasz flagą `--platform`.
+
+**Przykład 3: sekcja dobrych praktyk (pkt 3)** (PRZYKŁAD na ACR, nie treść egzaminu)
+
+Źle: `**Po co.** To lista kontrolna na koniec części C: jeśli każdy punkt umiesz uzasadnić, umiesz tagowanie.`
+
+Dobrze:
+
+> Trzy nawyki, które zbierają sekcje C1-C6:
+>
+> | Rób | Nie rób | Dlaczego |
+> |---|---|---|
+> | wdrażaj unique tag, np. `v1.2.0-build456` | `latest` na produkcji | każdy node dostaje ten sam image |
+> | zablokuj wdrożony image (lock) | zostawiaj go do nadpisania | nikt go przypadkiem nie skasuje |
+> | sprzątaj najpierw z `--dry-run` | `acr purge --untagged` na ślepo | ta flaga kasuje też stare tagi |
 
 ## 2. Środki dydaktyczne
 
@@ -33,7 +132,7 @@ Znaczniki:
 - `[moduł kursu: <slug>]` - inny moduł tego samego kursu.
 - `[spoza kursu, ale na egzaminie (domena N): <slug or URL>]` - temat z listy umiejętności egzaminu, którego żaden moduł kursu nie uczy.
 - `[docs: <URL>]` - oficjalna dokumentacja produktu.
-- `[autor]` - dodane przez autora tutoriala. Warianty: `[autor: test <data>]` (sprawdzone testem w podanym dniu) i `[autor: niezweryfikowane]` (jeszcze nie sprawdzone).
+- `[autor]` - dodane przez autora tutoriala. Warianty: `[autor: test <data>]` (sprawdzone testem w podanym dniu), `[autor: zmierzone lokalnie]` (wynik z uruchomienia na lokalnym silniku lub emulatorze) i `[autor: niezweryfikowane]` (jeszcze nie sprawdzone).
 
 Zasady umiejscowienia:
 
@@ -128,6 +227,18 @@ Reguły ogólne:
 - Gdy lab podlinkowany z jednostki ćwiczenia nie zgadza się z tekstem jednostki, zachowaj oba, oznacz część z labu `[unit N]` i dodaj zwykły blockquote `> Uwaga o labie ...`. Formalnej flagi błędu (4.1) używaj tylko, gdy błędna jest sama treść Learn.
 - Dopasuj narzędzie do produktu: dla produktów pliku konfiguracyjnego (YAML, Bicep) pełny plik; dla Azure CLI/PowerShell komendy z `--name` i grupą zasobów; dla portalu numerowane kliknięcia z dokładnymi nazwami przycisków.
 - Zadania i weryfikacja nie zależą od wcześniejszego stanu sesji (nie zakładaj, że coś "zostało" z poprzedniej rozmowy; zakładaj tylko wcześniejsze ćwiczenia, które wymienisz w **Gdzie / Plik**).
+
+### 5a. Lab Microsoftu jako ostatnie ćwiczenie
+
+Gdy moduł ma jednostkę ćwiczeniową, **ostatnim ćwiczeniem jest zawsze pełny lab Microsoftu**. Ćwiczenia autora mogą być przed nim, ale go nie zastępują.
+
+- Nagłówek `## I<n>. Lab Microsoftu krok po kroku: <temat>`, z linkiem do oryginału.
+- Te same pliki startowe, skrypt wdrożeniowy i aplikacja; wszystkie zadania w tej samej kolejności, z całym kodem i wszystkimi zapytaniami. Kod wstawiaj skryptem `scripts/insert_lab.py`, nie przepisuj.
+- Kod i aplikacje czytelnik uruchamia u siebie, usługi działają w chmurze; komendy dla PowerShell i Git Bash.
+- Po polsku: po co jest krok, co robi kod, co powinno być widać, typowe problemy, sprzątanie, koszt wg SKU ze skryptu.
+- Błąd w labie: blok "UWAGA" (4.1) i obok działająca wersja. Oryginału nie podmieniaj po cichu.
+- Układ pól z początku tej sekcji zastępują kroki labu, ale **Koszt:** i sprzątanie zostają obowiązkowe.
+- W `_inventory.md` każde zadanie labu to osobny wiersz z tokenem (`unit` = id z literą `b`, np. `7b`).
 
 ### Koszt i sprzątanie wg rodziny produktu
 
@@ -253,7 +364,9 @@ unit: "{id-jednostki} - {tytuł jednostki}"
 
 ## 12. Kontrola mechaniczna (krok 12)
 
-Uruchom po napisaniu tutoriala (`T` = plik tutoriala, `<out>` = katalog wyjściowy):
+Uruchom po napisaniu tutoriala (`T` = plik tutoriala, `<out>` = katalog wyjściowy).
+
+Najpierw `python <katalog skilla>/scripts/check_tutorial.py <out> <out>/sources/<moduł>/_inventory.md`: sprawdza tokeny inwentarza, bloki kodu, `<details>`, pozostałości, kompilację bloków Python i to, czy lab jest ostatnim ćwiczeniem. Ręcznie zostaje reszta (i całość, gdy Pythona brak):
 
 - bloki kodu zbalansowane: liczba linii zaczynających się od trzech odwrotnych apostrofów w `T` jest parzysta (`grep -c '^ *```' T`);
 - `<details>` i `</details>` występują tyle samo razy (`grep -c '<details>' T` i `grep -c '</details>' T`);

@@ -4,6 +4,8 @@ Szkielet pliku `NN-<slug-modułu>.md` oraz pliku luk. Formaty szczegółowe (zna
 
 Zasady układu:
 
+- **Najpierw konspekt (outline first):** zanim wypełnisz szablon, ułóż części i sekcje pod ucznia, nie pod kolejność unitów; treść unitów przypisujesz do sekcji dopiero potem (`style-guide-pl.md` §1a, pkt 1). Części B, C... poniżej to miejsca na Twój konspekt, nie na kolejne unity.
+- Język i głos: terminy po angielsku, glosa w nawiasie przy pierwszym użyciu, najwyżej ok. 2 terminy angielskie w zdaniu (`style-guide-pl.md` §1); sekcje pojęciowe w kolejności po co -> idea -> termin -> przykład -> Zapamiętaj, sekcje dobrych praktyk jako lista kontrolna bez "Po co" (`style-guide-pl.md` §1a). Nagłówki: nazwa angielska pierwsza.
 - Części są literowane po kolei: `# CZĘŚĆ A - ...`, `# CZĘŚĆ B - ...` itd. Liczba części teorii wynika z treści modułu. Każda część ma co najmniej jedną sekcję `##` z ID `A1.`, `A2.`... Numeracja w części idzie 1..n bez przerw i bez sufiksów.
 - Część A to zawsze "co to jest i jak działa".
 - Każda sekcja `##` w częściach teorii zaczyna się od linii `_Źródło: ..._` (patrz `style-guide-pl.md`, znaczniki źródeł; reguła dla ćwiczeń, quizu i pytań kontrolnych jest tam).
@@ -19,7 +21,7 @@ Zasady układu:
 # Plik tutoriala
 
 ```markdown
-# Moduł {NN}: {polski tytuł tematu} ({lista głównych pojęć})
+# Moduł {NN}: {tytuł tematu, terminy angielskie jak w Learn} ({lista głównych pojęć po angielsku})
 
 Moduł Microsoft Learn: **{tytuł modułu po angielsku}** - {URL modułu}
 Cel: po tym module {co student rozumie i umie zrobić, jedno zdanie}.
@@ -32,15 +34,23 @@ Czas: ok. {X-Y} h, orientacyjnie (z czasów jednostek modułu i liczby ćwiczeń
 
 # CZĘŚĆ A - CO TO JEST I JAK TO DZIAŁA
 
-## A1. {Czym jest {produkt/pojęcie}}
+## A1. {Główny termin po angielsku}: {krótko, czym jest}
 _Źródło: {znacznik wg style-guide-pl.md}_
 
-{Wyjaśnienie prostym językiem; każdy termin angielski objaśniony przy pierwszym użyciu.}
+**Po co.** {1-2 zdania: jaki problem to rozwiązuje.}
 
-## A2. {Po co to wszystko (kontekst z modułu)}
+**Idea.** {Zwykłymi słowami; opcjonalnie jedna linia analogii, tylko gdy pomaga.}
+
+**Termin.** **{english term}** ({polska glosa: co to jest, tylko przy pierwszym użyciu w pliku}). Dalej już samo {english term}.
+
+**Przykład.** {Malutki konkretny przykład.}
+
+Zapamiętaj: {jedna linia}. {Opcjonalnie: (egzamin je lubi)}
+
+## A2. {Registry, repository, artifact - przykład nagłówka: angielskie nazwy na początku}
 _Źródło: {znacznik}_
 
-{Treść. Tabela, drzewko ASCII lub kod z numerowanymi komentarzami (1)..(n) i listą "Objaśnienie:" pod spodem.}
+{Ten sam szkielet: po co -> idea -> termin -> przykład -> Zapamiętaj. Kolejność wyjaśniania wynika z tego, co ułatwia zrozumienie, nie z kolejności jednostki Learn; zdania marketingowe Learn to najwyżej jedna linia. Tabela, drzewko ASCII lub kod z numerowanymi komentarzami (1)..(n) i listą "Objaśnienie:" pod spodem.}
 
 {Rzecz, o którą pytają na egzaminie, jako krótka fraza w tekście lub w nagłówku sekcji, np. "(egzamin je lubi)"; blockquote `> **Egzamin je lubi:**` jest tylko w pliku luk.}
 
@@ -48,12 +58,17 @@ _Źródło: {znacznik}_
 
 # CZĘŚĆ B - {TEMAT}
 
-## B1. {Sekcja}
+## B1. {English term}: {krótko po polsku}
 _Źródło: {znacznik}_
 
 {Treść.}
 
-{... kolejne części C, D, ... zgodnie z treścią modułu ...}
+## B2. {Best practices dla {temat}: lista kontrolna}
+_Źródło: {znacznik}_
+
+{Sekcja dobrych praktyk wg style-guide-pl.md §1a pkt 3: bez "Po co"; jedno zdanie wstępu, potem tabela Rób / Nie rób / Dlaczego albo numerowana lista z jednozdaniowym powodem.}
+
+{... kolejne części C, D, ... zgodnie z konspektem pod ucznia ...}
 
 ---
 
@@ -62,6 +77,8 @@ _Źródło: {znacznik}_
 ({Jedno zdanie wstępu: co przeczytać wcześniej, jak zapisywać postęp i wyniki, że każde ćwiczenie ma ten sam układ pól wg style-guide-pl.md. Jeśli żadne ćwiczenie nie tworzy płatnych zasobów, napisz to tutaj.})
 
 {Powtórz blok ćwiczenia z przykładów poniżej dla każdego ćwiczenia I1, I2, ... Każde ćwiczenie pokrywa wskazane sekcje teorii i nie odwołuje się do późniejszych.}
+
+{Gdy moduł ma jednostkę ćwiczeniową, ostatnim ćwiczeniem jest "## I<n>. Lab Microsoftu krok po kroku: <temat>" wg style-guide-pl.md 5a.}
 
 ---
 
